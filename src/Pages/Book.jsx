@@ -210,7 +210,7 @@
 // export default Book;
 import React, { useState } from "react";
 
-const BASE_URL = "https://catering-backend-production-3584.up.railway.app";
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 const Book = () => {
   const [selectedEvent, setSelectedEvent] = useState("");
