@@ -51,18 +51,18 @@ const Home = () => {
     <div className="font-sans">
 
       {/* Hero Section */}
-      <div className="relative h-[450px] overflow-hidden rounded-b-3xl">
+      <div className="relative h-[450px] h-[300px] sm:h-[400px] overflow-hidden rounded-b-3xl">
         <div
           className="flex transition-transform duration-1000 ease-in-out"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
           {Images.map((img, index) => (
             <img
-              key={index}
-              src={img}
-              className="w-full h-[450px] object-cover flex-shrink-0"
-              alt="slider"
-            />
+    key={index}
+    src={img}
+    className="w-full h-[450px] object-cover flex-shrink-0"
+    alt="slider"
+  />
           ))}
         </div>
 
@@ -81,7 +81,8 @@ const Home = () => {
             </p>
             <Link
               to="/book"
-              className="inline-block mt-6 px-8 py-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold rounded-full shadow-lg hover:scale-110 transition"
+              aria-label="Book Now for Abhinandan Caterers"
+              className="inline-block mt-6 px-8 py-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold rounded-full shadow-lg hover:scale-110 transition "
             >
               Book Now
             </Link>
@@ -136,10 +137,10 @@ const Home = () => {
         <h2 className="text-3xl font-bold mb-4 text-gray-800">
           Why Choose Us?
         </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto">
+        <p className="text-gray-600 max-w-2xl mx-auto px-4 sm:px-0 text-center">
           We provide high-quality catering services with professional staff,
           delicious food, and unforgettable experiences for weddings, parties,
-          and corporate events.
+          and other events.
         </p>
       </div>
     </div>

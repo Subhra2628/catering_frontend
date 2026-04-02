@@ -80,11 +80,11 @@ const About = () => {
 
         <p className="text-lg mb-3">
           📞 
-          <a href="tel:+917908838628" className="hover:underline">
-            +91 7908838628
-          </a> , 
           <a href="tel:+917001466810" className="hover:underline">
-            7001466810
+            +91 7001466810
+          </a> ,
+          <a href="tel:+917908838628" className="hover:underline">
+            +917908838628
           </a>
         </p>
 
@@ -99,18 +99,32 @@ const About = () => {
         </a>
 
         <p className="text-lg mt-4">
-          📍 2 No Nutangram, Negun, Purba Bardhaman, West Bengal
+          📍 2 No Nutangram, Negun, Purba Bardhaman, West Bengal 713143
         </p>
       </div>
 
-      {/* Rating Section */}
-      <div className="max-w-3xl mx-auto mt-14 p-6 bg-white rounded-2xl shadow-xl">
-        <h2 className="text-2xl font-bold text-center mb-4 text-orange-600">
-          Your Feedback ⭐
-        </h2>
-        <RatingForm />
-      </div>
+     
+{/* Rating Section */}
+<div className="max-w-3xl mx-auto mt-14 p-6 bg-white rounded-2xl shadow-xl">
+  <h2 className="text-2xl font-bold text-center mb-4 text-orange-600">
+    Your Feedback ⭐
+  </h2>
+  <RatingForm />
+</div>
 
+{/* Copyright Section */}
+<div className="bg-orange-100 text-center py-4 mt-10">
+  <p className="text-gray-700 text-sm">
+    © {new Date().getFullYear()} Abhinandan Caterers. All rights reserved. <br />
+    Developed by{" "}
+    <a
+      href="https://www.linkedin.com/in/subhradip-ghosh-7452b5258"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-orange-600 font-semibold hover:text-orange-800 transition-colors"
+    >Subhradip Ghosh</a>
+  </p>
+</div>
     </div>
   );
 };

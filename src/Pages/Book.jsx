@@ -76,19 +76,19 @@ const Book = () => {
         </h2>
 
         <div className="grid grid-cols-2 gap-3">
-          <select
+   <select
   value={selectedEvent}
   onChange={(e) => setSelectedEvent(e.target.value)}
   required
-  className="col-span-2 p-3 rounded-lg border focus:ring-2 focus:ring-yellow-400"
+  className="col-span-2 p-3 rounded-lg border bg-white text-gray-700 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
 >
   <option value="" disabled hidden>
     Select Event
   </option>
-  <option value="1">Wedding</option>
-  <option value="2">Birthday</option>
-  <option value="3">Anniversary</option>
-  <option value="4">Others</option>
+  <option value="1" style={{ color: "orange" }}>Wedding</option>
+  <option value="2" style={{ color: "orange" }}>Birthday</option>
+  <option value="3" style={{ color: "orange" }}>Anniversary</option>
+  <option value="4" style={{ color: "orange" }}>Others</option>
 </select>
 
           {/* <input
@@ -111,11 +111,13 @@ const Book = () => {
 />
 <input
     type="date"
+     placeholder="dd/mm/yyyy"
     value={date}
     onChange={(e) => setDate(e.target.value)}
     className="p-3 rounded-lg border focus:ring-2 focus:ring-red-400 w-full col-span-2 md:col-span-1"
     required
   />
+  
           
         </div>
 
