@@ -1,203 +1,21 @@
-// import React, { useEffect, useState } from "react";
-// import safeFetch from "../Utils/safeFetch";
-// const AdminDashboard = () => {
-//   const [bookings, setBookings] = useState([]);
-//   const [ratings, setRatings] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   // const token = localStorage.getItem("token");
-
-//   // useEffect(() => {
-//   //   if (token) fetchData();
-//   //   else {
-//   //     alert("No admin token found. Please log in.");
-//   //     window.location.href = "/admin-login";
-//   //   }
-//   // }, [token]);
-// useEffect(() => {
-//   const token = localStorage.getItem("token");
-
-//   if (!token) {
-//     alert("No admin token found. Please log in.");
-//     window.location.href = "/admin-login";
-//   } else {
-//     fetchData();
-//   }
-// }, []);
- 
-
-//   const fetchData = async () => {
-//     setLoading(true);
-//     try {
-//       // Fetch bookings
-//       const bookingsData = await safeFetch(
-//         // "http://localhost:3000/api/admin/bookings",
-//         "https://catering-backend-production-3584.up.railway.app/api/admin/bookings",
-//         // { headers: { Authorization: `Bearer ${token}` } }
-//       );
-//       setBookings(bookingsData);
-
-//       // Fetch ratings
-//       const ratingsData = await safeFetch(
-//         // "http://localhost:3000/api/admin/ratings",
-//         "https://catering-backend-production-3584.up.railway.app/api/admin/ratings",
-//         // { headers: { Authorization: `Bearer ${token}` } }
-//       );
-//       setRatings(ratingsData);
-//     } catch (error) {
-//       console.error("Fetch error:", error);
-//       alert(error.message || "Failed to fetch admin data");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-
-
-
-//   const handleDelete = async (type, id) => {
-//     if (!window.confirm(`Are you sure you want to delete this ${type.slice(0, -1)}?`)) return;
-
-//     try {
-      
-//       await safeFetch(`https://catering-backend-production-3584.up.railway.app/api/admin/${type}/${id}`, {
-//         method: "DELETE",
-//         // headers: { Authorization: `Bearer ${token}` },
-//       });
-
-//       // Remove from state
-//       if (type === "bookings") setBookings(prev => prev.filter(b => b.id !== id));
-//       if (type === "ratings") setRatings(prev => prev.filter(r => r.id !== id));
-      
-//       alert("Deleted successfully!");
-//     } catch (error) {
-//       console.error("Delete error:", error);
-//       alert(error.message || "Failed to delete. Please try again.");
-//     }
-//   };
-
-//   const handleLogout = () => {
-//     localStorage.removeItem("token");
-//     window.location.href = "/admin-login";
-//   };
-
-//   if (loading) return <p className="text-center mt-10">Loading...</p>;
-
-//   return (
-//     <div className="min-h-screen bg-gray-100 p-6">
-//       <header className="relative mb-6">
-    
-//     <h1 className="text-3xl font-bold text-gray-800 text-center">
-//       Admin Dashboard
-//     </h1>
-
-//     <button
-//       onClick={handleLogout}
-//       className="absolute right-0 top-0 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-lg shadow-md transition"
-//     >
-//       Logout
-//     </button>
-
-//   </header>
-
-//       {/* Bookings Section */}
-//       <section className="bg-white rounded-xl shadow-md p-6 mb-8">
-//         <h2 className="text-xl font-semibold mb-4 text-gray-700">Bookings</h2>
-//         <div className="overflow-x-auto">
-//           <table className="w-full text-sm text-left border-collapse">
-//             <thead className="bg-gray-200 text-gray-700">
-//               <tr>
-//                 <th className="p-3">ID</th>
-//                 <th className="p-3">Name</th>
-//                 <th className="p-3">Email</th>
-//                 <th className="p-3">Contact</th>
-//                 <th className="p-3">Date</th>
-//                 <th className="p-3">Guests</th>
-//                 <th className="p-3 text-center">Actions</th>
-//               </tr>
-//             </thead>
-//             <tbody>
-//               {bookings.length === 0 ? (
-//                 <tr>
-//                   <td colSpan="7" className="text-center p-3">
-//                     No bookings found
-//                   </td>
-//                 </tr>
-//               ) : (
-//                 bookings.map(b => (
-//                   <tr key={b.id} className="border-b hover:bg-gray-50 transition">
-//                     <td className="p-3">{b.id}</td>
-//                     <td className="p-3">{b.customer_name}</td>
-//                     <td className="p-3">{b.user_email}</td>
-//                     <td className="p-3">{b.contact}</td>
-//                     <td className="p-3">{b.event_date}</td>
-//                     <td className="p-3">{b.guests}</td>
-//                     <td className="p-3 text-center">
-//                       <button
-//                         onClick={() => handleDelete("bookings", b.id)}
-//                         className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
-//                       >
-//                         Delete
-//                       </button>
-//                     </td>
-//                   </tr>
-//                 ))
-//               )}
-//             </tbody>
-//           </table>
-//         </div>
-//       </section>
-
-//       {/* Ratings Section */}
-//       <section className="bg-white rounded-xl shadow-md p-6 mt-8">
-//         <h2 className="text-xl font-semibold mb-4 text-gray-700">Ratings</h2>
-//         <div className="overflow-x-auto">
-//           <table className="w-full text-sm text-left border-collapse">
-//             <thead className="bg-gray-200 text-gray-700">
-//               <tr>
-//                 <th className="p-3">Rating (1-10)</th>
-//                 <th className="p-3">Comment</th>
-//                 <th className="p-3 text-center">Actions</th>
-//               </tr>
-//             </thead>
-//             <tbody>
-//               {ratings.length === 0 ? (
-//                 <tr>
-//                   <td colSpan="3" className="text-center p-3">
-//                     No ratings found
-//                   </td>
-//                 </tr>
-//               ) : (
-//                 ratings.map(r => (
-//                   <tr key={r.id} className="border-b hover:bg-gray-50">
-//                     <td className="p-3 font-bold text-blue-600">{r.rating}/10</td>
-//                     <td className="p-3">{r.comments}</td>
-//                     <td className="p-3 text-center">
-//                       <button
-//                         onClick={() => handleDelete("ratings", r.id)}
-//                         className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
-//                       >
-//                         Delete
-//                       </button>
-//                     </td>
-//                   </tr>
-//                 ))
-//               )}
-//             </tbody>
-//           </table>
-//         </div>
-//       </section>
-//     </div>
-//   );
-// };
-
-// export default AdminDashboard;
 import React, { useEffect, useState } from "react";
-import safeFetch from "../Utils/safeFetch";
+ import safeFetch from "../Utils/safeFetch";
 
 const AdminDashboard = () => {
   const [bookings, setBookings] = useState([]);
   const [ratings, setRatings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [events, setEvents] = useState([]);
+  const [editId, setEditId] = useState(null);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    price_per_head: "",
+    description: "",
+  });
+
+  const API_BASE = "https://catering-backend-production-3584.up.railway.app";
+
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -213,15 +31,15 @@ const AdminDashboard = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const bookingsData = await safeFetch(
-        "https://catering-backend-production-3584.up.railway.app/api/admin/bookings"
-      );
+      const bookingsData = await safeFetch(`${API_BASE}/api/admin/bookings`);
       setBookings(bookingsData);
 
-      const ratingsData = await safeFetch(
-        "https://catering-backend-production-3584.up.railway.app/api/admin/ratings"
-      );
+      const ratingsData = await safeFetch(`${API_BASE}/api/admin/ratings`);
       setRatings(ratingsData);
+
+      const eventsData = await safeFetch(`${API_BASE}/api/events`);
+      setEvents(eventsData);
+
     } catch (error) {
       console.error("Fetch error:", error);
       alert(error.message || "Failed to fetch admin data");
@@ -230,21 +48,82 @@ const AdminDashboard = () => {
     }
   };
 
+  const handleEdit = (event) => {
+    setFormData({
+      name: event.name || "",
+      price_per_head: event.price_per_head || "",
+      description: event.description || "",
+    });
+    setEditId(event.id);
+  };
+
   const handleDelete = async (type, id) => {
-    if (!window.confirm(`Delete this item?`)) return;
+    if (!window.confirm("Are you sure?")) return;
 
     try {
-      await safeFetch(
-        `https://catering-backend-production-3584.up.railway.app/api/admin/${type}/${id}`,
-        { method: "DELETE" }
-      );
+      let url = "";
 
-      if (type === "bookings")
-        setBookings((prev) => prev.filter((b) => b.id !== id));
-      if (type === "ratings")
-        setRatings((prev) => prev.filter((r) => r.id !== id));
+      if (type === "events") {
+        url = `${API_BASE}/api/admin/events/${id}`;
+      } else {
+        url = `${API_BASE}/api/admin/${type}/${id}`;
+      }
+
+      await safeFetch(url, { method: "DELETE" });
+
+      if (type === "bookings") {
+        setBookings((prev) => prev.filter((b) => Number(b.id) !== Number(id)));
+      }
+
+      if (type === "ratings") {
+        setRatings((prev) => prev.filter((r) => Number(r.id) !== Number(id)));
+      }
+
+      if (type === "events") {
+       setEvents((prev) => prev.filter((e) => e.id != id));
+      }
+
     } catch (error) {
-      alert("Delete failed");
+      console.error(error);
+      alert(error.message || "Delete failed");
+    }
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const url = editId
+        ? `${API_BASE}/api/admin/events/${editId}`
+        : `${API_BASE}/api/events`;
+
+      const method = editId ? "PUT" : "POST";
+
+      await safeFetch(url, {
+        method,
+        body: JSON.stringify({
+          name: formData.name,
+          price_per_head: Number(formData.price_per_head),
+          description: formData.description,
+        }),
+      });
+
+      setFormData({
+        name: "",
+        price_per_head: "",
+        description: "",
+      });
+
+      setEditId(null);
+      fetchData();
+
+    } catch (err) {
+      console.error(err);
+      alert(err.message || "Operation failed");
     }
   };
 
@@ -253,12 +132,13 @@ const AdminDashboard = () => {
     window.location.href = "/admin-login";
   };
 
-  if (loading)
+  if (loading) {
     return (
       <div className="flex justify-center items-center h-screen">
         <p className="text-xl animate-pulse">Loading Dashboard...</p>
       </div>
     );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-6">
@@ -289,7 +169,83 @@ const AdminDashboard = () => {
           <p className="text-3xl font-bold text-green-600">{ratings.length}</p>
         </div>
       </div>
+{/* Events Section */}
+<div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+  <h2 className="text-2xl font-semibold mb-4 text-gray-700">
+    Manage Events
+  </h2>
 
+  {/* Form */}
+  <form onSubmit={handleSubmit} className="grid gap-4 mb-6">
+    <input
+      type="text"
+      name="name"
+      placeholder="Event Name"
+      value={formData.name}
+      onChange={handleChange}
+      className="p-2 border rounded"
+      required
+    />
+
+    <input
+      type="number"
+      name="price_per_head"
+      placeholder="Price per head"
+      value={formData.price_per_head}
+      onChange={handleChange}
+      className="p-2 border rounded"
+      required
+    />
+
+    <textarea
+      name="description"
+      placeholder="Description"
+      value={formData.description}
+      onChange={handleChange}
+      className="p-2 border rounded"
+      required
+    />
+
+    <button className="bg-blue-600 text-white py-2 rounded">
+      {editId ? "Update Event" : "Add Event"}
+    </button>
+  </form>
+
+  {/* Events Table */}
+  <table className="w-full text-sm">
+    <thead className="bg-gray-100">
+      <tr>
+        <th className="p-3">Name</th>
+        <th className="p-3">Price</th>
+        <th className="p-3">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {events.map((e) => (
+        <tr key={e.id} className="border-b">
+          <td className="p-3">{e.name}</td>
+          <td className="p-3">₹{e.price_per_head}</td>
+          <td className="p-3 space-x-2">
+            <button
+              onClick={() => handleEdit(e)}
+              className="bg-yellow-500 text-white px-3 py-1 rounded"
+            >
+              Edit
+            </button>
+
+            <button
+              onClick={() => handleDelete("events", e.id)}
+              className="bg-red-500 text-white px-3 py-1 rounded"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
       {/* Bookings Table */}
       <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
         <h2 className="text-2xl font-semibold mb-4 text-gray-700">
@@ -370,7 +326,7 @@ const AdminDashboard = () => {
         </div>
       </div>
     </div>
-  );
+  )
 };
 
 export default AdminDashboard;

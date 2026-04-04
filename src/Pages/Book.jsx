@@ -80,7 +80,7 @@ const Book = () => {
   value={selectedEvent}
   onChange={(e) => setSelectedEvent(e.target.value)}
   required
-  className="col-span-2 p-3 rounded-lg border bg-white text-gray-700 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
+  className="col-span-2 py-3 rounded-lg border bg-white text-gray-700 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
 >
   <option value="" disabled hidden>
     Select Event

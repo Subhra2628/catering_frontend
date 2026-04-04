@@ -1,36 +1,72 @@
-// src/utils/safeFetch.js
+// const safeFetch = async (url, options = {}) => {
+//   const token = localStorage.getItem("token");
 
+//   try {
+//     const response = await fetch(url, {
+//       ...options,
+//       headers: {
+//         "Content-Type": "application/json",
+//         Authorization: token ? `Bearer ${token}` : "",
+//         ...(options.headers || {}),
+//       },
+//     });
+
+//     // Handle empty responses (like DELETE 204)
+//     const text = await response.text();
+//     const data = text ? JSON.parse(text) : null;
+
+//     if (!response.ok) {
+//       throw new Error(
+//         data?.message ||
+//         `Error ${response.status}: ${response.statusText}`
+//       );
+//     }
+
+//     return data;
+
+//   } catch (error) {
+//     console.error("API ERROR:", error);
+
+//     // Friendly error message
+//     throw new Error(
+//       error.message || "Something went wrong. Please try again."
+//     );
+//   }
+// };
+
+// export default safeFetch;
 const safeFetch = async (url, options = {}) => {
-  try {
-    const token = localStorage.getItem("token");
+  const token = localStorage.getItem("token");
 
-    const res = await fetch(url, {
+  try {
+    const response = await fetch(url, {
       ...options,
       headers: {
         "Content-Type": "application/json",
-        ...(options.headers || {}),
         Authorization: token ? `Bearer ${token}` : "",
+        ...(options.headers || {}),
       },
     });
 
-    const text = await res.text();
+    const text = await response.text();
 
-    if (res.status === 401 || res.status === 403) {
-      localStorage.removeItem("token");
-      alert("Session expired. Please login again.");
-      window.location.href = "/admin-login";
-      return;
+    let data;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      // ❌ Not JSON (probably HTML error)
+      throw new Error(text || "Invalid server response");
     }
 
-    if (!res.ok) {
-      throw new Error(text || "Request failed");
+    if (!response.ok) {
+      throw new Error(data?.message || "Request failed");
     }
 
-    return JSON.parse(text);
+    return data;
 
-  } catch (err) {
-    console.error("Fetch error:", err.message);
-    throw err;
+  } catch (error) {
+    console.error("API ERROR:", error);
+    throw new Error(error.message || "Something went wrong");
   }
 };
 
